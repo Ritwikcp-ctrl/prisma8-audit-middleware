@@ -12,7 +12,7 @@
     "build": "tsc"
   },
   "keywords": [],
-  "author": "",
+  "author": "Ritwikcp-ctrl",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
