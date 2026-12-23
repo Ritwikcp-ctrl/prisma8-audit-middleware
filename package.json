@@ -10,13 +10,8 @@
     "build": "tsc",
     "clean": "rm -rf dist"
   },
-  "keywords": [
-    "prisma",
-    "prisma-orm-extension",
-    "prisma-orm-extension-audit",
-    "audit",
-    "middleware"
-  ],
+  "keywords": [],
+  "author": "Ritwikcp-ctrl",
   "license": "ISC",
   "peerDependencies": {
     "@prisma/orm-postgres": "8.0.0-rc.21"
