@@ -38,28 +38,10 @@ For every committed `INSERT`, `UPDATE`, `DELETE`, or raw statement sent through 
 ## Install
 
 ```bash
-npm install prisma-orm-extension-audit 
-
+npm install prisma-orm-extension-audit @prisma/orm-postgres
 ```
-Prisma 8 is in release candidate. The peerDependencies are pinned to an exact ORM version:
 
-```json
-"peerDependencies": {
-  "@prisma/orm-postgres": "8.0.0-rc.21"
-}
-```
-This is deliberate. Prisma 8 refuses to load two versions of @prisma/orm-* at runtime, so a range like ^8.0.0-rc.21 would silently break for users whose tree resolves to rc.22. Install a matching version explicitly:
-
-```bash
-npm install @prisma/orm-postgres@8.0.0-rc.21
-```
-If @prisma/composer-prisma-cloud is also in your tree (it pins an older ORM), you will need:
-```bash
-npm install --legacy-peer-deps
-```
-This is a temporary workaround for Composer's release lag, not a requirement of this package.
-
-Tested against rc.21 on PostgreSQL only.
+`peerDependencies` targets `@prisma/orm-postgres` `^8.0.1` (PostgreSQL only).
 
 ## Quick start
 ```ts
@@ -212,7 +194,7 @@ transaction                           ← not audited
 
 Each statement has its own parent. If Prisma collapses single-child ORM calls into their transaction in a future release, the parent will be the transaction instead. Do not assume parentActivityId values are equal for a batch — collect them and check.
 
-The middleware captures the parent in activityStarted via ctx.parent.state(AUDIT_KEY).myActivityId, because direct ctx.parent.id is not populated for statement activities in rc.21.
+The middleware captures the parent in `activityStarted` via `ctx.parent.state(AUDIT_KEY).myActivityId`, because `ActivityContext` does not expose the parent activity's `id` directly (`ctx.parent.id` is not populated for statement activities).
 
 ## Raw SQL and query-builder writes
 db.raw.sql and query-builder writes produce a RawQueryAst (kind: "raw-query"). The framework treats these as opaque — there is no structured ast.table.name, and the runtime deliberately does not parse SQL (ADR 012 / ADR 247).

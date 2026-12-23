@@ -1,6 +1,6 @@
 {
   "name": "prisma-orm-extension-audit",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Statement-level audit logging middleware for Prisma ORM 8.",
   "type": "module",
   "main": "dist/index.js",
@@ -10,14 +10,24 @@
     "build": "tsc",
     "clean": "rm -rf dist"
   },
-  "keywords": [],
+  "keywords": [
+    "prisma",
+    "prisma-orm-extension",
+    "prisma-orm-extension-audit",
+    "audit",
+    "middleware"
+  ],
   "author": "Ritwikcp-ctrl",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ritwikcp-ctrl/prisma8-audit-middleware.git"
+  },
   "peerDependencies": {
-    "@prisma/orm-postgres": "8.0.0-rc.21"
+    "@prisma/orm-postgres": "^8.0.1"
   },
   "devDependencies": {
-    "@prisma/orm-postgres": "8.0.0-rc.21",
+    "@prisma/orm-postgres": "^8.0.1",
     "@types/node": "^22.0.0",
     "typescript": "^5.9.0"
   }

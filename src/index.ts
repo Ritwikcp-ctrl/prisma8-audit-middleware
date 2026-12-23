@@ -79,10 +79,10 @@ export function auditMiddleware(
     name: "audit",
     familyId: "sql",
 
-    // Capture parent linkage at start
+    // Capture parent linkage at start.
     // The parent's activityStarted runs first, so its state already carries
-    // myActivityId. ctx.parent.id is not populated for statement activities
-    // in rc.21, so the state-based lookup is the reliable path.
+    // myActivityId. ActivityContext does not expose the parent activity's id
+    // directly, so the state-based lookup is the reliable path.
     async activityStarted(activity, ctx) {
       const state = ctx.state(AUDIT_KEY) as AuditState;
       state.myActivityId = activity.id;
